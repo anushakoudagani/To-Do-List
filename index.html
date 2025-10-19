@@ -1,0 +1,174 @@
+<html>
+    <head>
+        <title>To-Do-List</title>
+        <style>
+            *{
+                margin: 0px;
+                padding: 0px;
+                font-family: "poppins",sans-serif;
+                box-sizing: border-box;
+            }
+            .main{
+                height: 100vh;
+                width: 100%;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                background: linear-gradient(350deg,rgb(10, 131, 231),purple);
+            }
+            .box{
+               
+                width: 100%;
+                max-width:540px;
+                background-color:white;
+                margin: 100px auto;
+                padding: 40px 30px 70px;
+               
+                border: none;
+                border-radius: 10px;
+               
+            }
+            .box h2{
+                color: #2e3434;
+                font-size: 28px;
+                margin-bottom: 30px;
+            }
+            .inp{
+                width: 100%;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                margin: 10px;
+                overflow: hidden;
+                background-color: white;
+                margin-bottom: 40px;
+
+            }
+            #inputbox{
+                width: 80%;
+                height: 70px;
+                outline: none;
+                border: none;
+                font-size: 18px;
+                padding: 1px 30px;
+                background-color: #f3f3f3;
+                border-radius: 60px;
+                color:black;
+            }
+            #btn{
+                font-size: 18px;
+                padding: 20px 40px;
+                border-radius: 60px;
+                background-color: #96ceff;
+                border:none;
+                outline: none;
+                color:black;
+            }
+            ul li{
+                list-style: none;
+                font-size: 20px;
+                cursor: pointer;
+                padding: 12px 8px 12px 50px;
+                user-select: none;
+                text-wrap: wrap;
+                position: relative;
+                margin-left:24px;
+            }
+            ul li::before{
+                content: "";
+                height: 32px;
+                width: 32px;
+                position: absolute;
+                background-image:url("radio.png");
+                background-size: cover;
+                background-position: center;
+                top:8px;
+                left: 0px;
+            }
+            ul li.checked{
+                color:#2e3434a4;
+                text-decoration: line-through;
+
+
+            }
+            ul li.checked::before{
+                content: "";
+                height: 28px;
+                width: 28px;
+                position: absolute;
+                background-image:url("check.png");
+                background-size: cover;
+                background-position: center;
+                top:8px;
+                left: 0px;
+                
+
+            }
+           ul li span{
+             position: absolute;
+             right: 4px;
+             top: 12px;
+             font: 29px;
+           }
+
+        </style>
+    </head>
+    <body>
+        <div class="main">
+            <div class="box">
+                <h2>To-Do List</h2>
+                <div class="inp">
+                    <input type="text" id="inputbox" placeholder="Add your task here">
+                    <button id="btn">Add</button>
+                </div>
+                <div class="list">
+                    <ul id="list-con">
+                        <!-- <li class="checked">task-1</li>
+                         <li>task-2</li>
+                          <li>task-3</li> -->
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+        <script>
+            const input =document.querySelector("#inputbox")
+            const btn =document.querySelector("#btn")
+            const listcon =document.querySelector("#list-con")
+
+
+
+
+            function addTask(){
+                if(input.value===""){
+
+                    alert("you have to enter any task")
+                }
+                else{
+                    const li=document.createElement("li");
+                    li.innerHTML=input.value;
+                    listcon.appendChild(li);
+                    const span=document.createElement("span");
+                    span.innerHTML="\u00d7"
+                    li.appendChild(span);
+                }
+
+                input.value=""
+            }
+
+
+            btn.addEventListener("click",()=>{
+                addTask();
+            })
+
+            listcon.addEventListener("click",(e)=>{
+                if(e.target.tagName==="LI"){
+                    e.target.classList.toggle("checked")
+                }
+                else if(e.target.tagName==="SPAN"){
+                    e.target.parentElement.remove()
+                }
+            })
+        </script>
+    </body>
+</html>
